@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>FastFood Express</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f8f8;
+        }
+
+        header {
+            background-color: #ff3c00;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .card button {
+            background-color: #ff3c00;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .card button:hover {
+            background-color: #cc2f00;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        #carrito {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍔 FastFood Express</h1>
+    <p>Las mejores comidas rápidas de la ciudad</p>
+</header>
+
+<nav>
+    <a href="#">Inicio</a>
+    <a href="#">Menú</a>
+    <a href="#">Contacto</a>
+</nav>
+
+<div id="carrito">
+    🛒 <strong>Carrito:</strong>
+    <ul id="listaCarrito"></ul>
+</div>
+
+<div class="container">
+    <h2>Menú</h2>
+
+    <div class="productos">
+
+        <div class="card">
+            <img src="https://via.placeholder.com/250" alt="Hamburguesa">
+            <h3>Hamburguesa</h3>
+            <p>$15.000</p>
+            <button onclick="agregar('Hamburguesa')">Agregar</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/250" alt="Perro Caliente">
+            <h3>Perro Caliente</h3>
+            <p>$10.000</p>
+            <button onclick="agregar('Perro Caliente')">Agregar</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/250" alt="Papas Fritas">
+            <h3>Papas Fritas</h3>
+            <p>$8.000</p>
+            <button onclick="agregar('Papas Fritas')">Agregar</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/250" alt="Combo">
+            <h3>Combo Hamburguesa</h3>
+            <p>$20.000</p>
+            <button onclick="agregar('Combo Hamburguesa')">Agregar</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 FastFood Express - Todos los derechos reservados</p>
+</footer>
+
+<script>
+    function agregar(producto) {
+        let lista = document.getElementById("listaCarrito");
+        let item = document.createElement("li");
+        item.textContent = producto;
+        lista.appendChild(item);
+    }
+</script>
+
+</body>
+</html>
